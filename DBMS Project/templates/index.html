@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Event catalog</p>
+        <h2>All Events</h2>
+    </div>
+    {% if current_user and current_user.role == 'admin' %}
+        <a class="button" href="{{ url_for('add_event') }}">Create Event</a>
+    {% endif %}
+</section>
+
+{% if events %}
+    <div class="grid">
+        {% for event in events %}
+            <article class="card">
+                <span class="card-kicker">Upcoming</span>
+                <h3>{{ event.event_name }}</h3>
+                <div class="meta-list">
+                    <span>{{ event.event_date }}</span>
+                    <span>{{ event.location }}</span>
+                </div>
+                <p>{{ event.description }}</p>
+                <a class="button secondary" href="{{ url_for('event_detail', event_id=event.event_id) }}">View Details</a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>No events added yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

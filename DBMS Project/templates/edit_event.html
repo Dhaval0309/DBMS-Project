@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-panel">
+    <h2>Edit Event</h2>
+    <form method="POST">
+        <label>Event Name</label>
+        <input type="text" name="event_name" value="{{ event.event_name }}" required>
+
+        <label>Date</label>
+        <input type="date" name="event_date" value="{{ event.event_date }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ event.location }}" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" required>{{ event.description }}</textarea>
+
+        <button type="submit">Update Event</button>
+    </form>
+</section>
+{% endblock %}

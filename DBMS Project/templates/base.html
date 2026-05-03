@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Event Management System - Plan, register, track, and review events in one place.">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">E</span>
+            <div>
+                <h1>Event Management System</h1>
+                <p>Plan, register, track, and review events</p>
+            </div>
+        </div>
+        <nav>
+            {% if current_user %}
+                <span class="nav-user">{{ current_user.name }}</span>
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('add_event') }}">+ Add Event</a>
+                    <a href="{{ url_for('reports') }}">Reports</a>
+                {% else %}
+                    <a href="{{ url_for('user_dashboard') }}">Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+                <form class="nav-delete-form" method="POST" action="{{ url_for('delete_account') }}" onsubmit="return confirm('Are you sure you want to delete your account?')">
+                    <button class="danger-link" type="submit">Delete Account</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}">Signup</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if current_user %}
+            <a class="back-button" href="{{ back_url }}">Back</a>
+        {% endif %}
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-box">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align:center; padding:24px 20px 36px; color:var(--text-muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px;">
+        <p>© 2026 Event Management System &mdash; DBMS Project</p>
+    </footer>
+</body>
+</html>

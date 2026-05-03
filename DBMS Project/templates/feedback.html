@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-panel">
+    <h2>Feedback for {{ event.event_name }}</h2>
+    <form method="POST">
+        <label>Registered Email</label>
+        <input type="email" name="email" value="{{ current_user.email }}" {% if current_user.role != 'admin' %}readonly{% endif %} required>
+
+        <label>Rating</label>
+        <select name="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very Poor</option>
+        </select>
+
+        <label>Comments</label>
+        <textarea name="comments" rows="4" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+# Secrets
+DBMS Project/.env
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Test files
+DBMS Project/test_db.py
+
+# Vercel
+.vercel/
+
+# Old MySQL files (no longer needed after Supabase migration)
+DBMS Project/mysql-data/
+DBMS Project/mysql-installer/
+DBMS Project/mysql-server.log
+DBMS Project/my.ini
+DBMS Project/local_mysql.py
+DBMS Project/first_time_setup.bat
+DBMS Project/start_project.bat
+DBMS Project/setup_database.py

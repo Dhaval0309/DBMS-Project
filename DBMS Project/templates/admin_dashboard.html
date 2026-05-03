@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Control room</p>
+        <h2>Admin Dashboard</h2>
+        <p class="muted">Full access to events, schedules, attendance, registrations, feedback, and reports.</p>
+    </div>
+    <a class="button" href="{{ url_for('add_event') }}">+ Create Event</a>
+</section>
+
+{% if events %}
+    <!-- Stats Cards -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon purple">📅</div>
+            <div class="stat-value">{{ events|length }}</div>
+            <div class="stat-label">Total Events</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">👥</div>
+            <div class="stat-value">{{ events|sum(attribute='total_registrations') }}</div>
+            <div class="stat-label">Total Registrations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon amber">⭐</div>
+            <div class="stat-value">{{ events|sum(attribute='total_feedback') }}</div>
+            <div class="stat-label">Total Feedback</div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="eventSearch" placeholder="Search events by name, date, or location..." oninput="filterEvents()">
+    </div>
+
+    <section class="content-section">
+        <div class="section-title">
+            <h3>Event Operations</h3>
+            <span>{{ events|length }} total</span>
+        </div>
+        <table id="eventsTable">
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Registrations</th>
+                <th>Feedback</th>
+                <th>Actions</th>
+            </tr>
+            {% for event in events %}
+                <tr class="event-row">
+                    <td>{{ event.event_name }}</td>
+                    <td>{{ event.event_date }}</td>
+                    <td>{{ event.location }}</td>
+                    <td>{{ event.total_registrations }}</td>
+                    <td>{{ event.total_feedback }}</td>
+                    <td>
+                        <div class="event-actions">
+                            <a class="btn-edit" href="{{ url_for('event_detail', event_id=event.event_id) }}">👁 View</a>
+                            <a class="btn-edit" href="{{ url_for('edit_event', event_id=event.event_id) }}">✏️ Edit</a>
+                            <form method="POST" action="{{ url_for('delete_event', event_id=event.event_id) }}" style="display:inline" onsubmit="return confirm('Delete this event and all its data?')">
+                                <button type="submit" class="btn-delete">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </section>
+{% else %}
+    <div class="empty-state">
+        <p>No events added yet. Click "Create Event" to get started.</p>
+    </div>
+{% endif %}
+
+<script>
+function filterEvents() {
+    const query = document.getElementById('eventSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('.event-row');
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

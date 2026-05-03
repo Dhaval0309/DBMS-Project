@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-info">
+        <h2>Login</h2>
+        <p>Use admin login for full data access, or user login for participant features.</p>
+        <div class="demo-box">
+            <p><strong>Admin:</strong> admin@example.com / admin123</p>
+            <p><strong>User:</strong> user@example.com / user123</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+        <p class="form-note">New participant? <a href="{{ url_for('signup') }}">Create user account</a></p>
+    </div>
+</section>
+{% endblock %}

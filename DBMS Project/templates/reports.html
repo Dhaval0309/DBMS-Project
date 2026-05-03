@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Analytics</p>
+        <h2>Feedback Report</h2>
+        <p class="muted">Overview of event feedback and average ratings.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <table>
+        <tr>
+            <th>Event</th>
+            <th>Total Feedback</th>
+            <th>Average Rating</th>
+        </tr>
+        {% for row in report_rows %}
+            <tr>
+                <td>{{ row.event_name }}</td>
+                <td>{{ row.total_feedback }}</td>
+                <td>
+                    {% if row.average_rating %}
+                        ⭐ {{ row.average_rating }}/5
+                    {% else %}
+                        <span class="muted">No ratings</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

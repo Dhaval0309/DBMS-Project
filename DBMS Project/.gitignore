@@ -1,0 +1,16 @@
+.env
+venv/
+__pycache__/
+*.pyc
+test_db.py
+.vercel/
+
+# Old MySQL files (no longer needed after Supabase migration)
+mysql-data/
+mysql-installer/
+mysql-server.log
+my.ini
+local_mysql.py
+first_time_setup.bat
+start_project.bat
+setup_database.py

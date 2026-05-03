@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detail-header">
+    <div>
+        <p class="eyebrow">Event details</p>
+        <h2>{{ event.event_name }}</h2>
+        <div class="meta-list">
+            <span>📅 {{ event.event_date }}</span>
+            <span>📍 {{ event.location }}</span>
+        </div>
+        <p>{{ event.description }}</p>
+    </div>
+    <div class="action-group">
+        <a class="button secondary" href="{{ url_for('feedback', event_id=event.event_id) }}">⭐ Feedback</a>
+        {% if current_user.role == 'admin' %}
+            <a class="button secondary" href="{{ url_for('add_schedule', event_id=event.event_id) }}">📋 Add Schedule</a>
+            <a class="button secondary" href="{{ url_for('attendance', event_id=event.event_id) }}">✅ Attendance</a>
+            <a class="btn-edit" href="{{ url_for('edit_event', event_id=event.event_id) }}">✏️ Edit</a>
+            <form method="POST" action="{{ url_for('delete_event', event_id=event.event_id) }}" style="display:inline" onsubmit="return confirm('Delete this event and all its data?')">
+                <button type="submit" class="btn-delete">🗑 Delete</button>
+            </form>
+        {% else %}
+            <a class="button" href="{{ url_for('register', event_id=event.event_id) }}">Register</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="content-section">
+    <h3>Event Schedule</h3>
+    {% if schedules %}
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Activity</th>
+            </tr>
+            {% for item in schedules %}
+                <tr>
+                    <td>{{ item.activity_time }}</td>
+                    <td>{{ item.activity_name }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="muted">No schedule activities added.</p>
+    {% endif %}
+</section>
+
+{% if current_user.role == 'admin' %}
+    <section class="content-section">
+        <h3>Registered Participants</h3>
+        {% if registrations %}
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Attendance</th>
+                </tr>
+                {% for registration in registrations %}
+                    <tr>
+                        <td>{{ registration.name }}</td>
+                        <td>{{ registration.email }}</td>
+                        <td>{{ registration.phone }}</td>
+                        <td>
+                            <span class="status {{ registration.attendance_status|lower }}">
+                                {{ registration.attendance_status }}
+                            </span>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p class="muted">No participants registered.</p>
+        {% endif %}
+    </section>
+
+    <section class="content-section">
+        <h3>Feedback</h3>
+        {% if feedbacks %}
+            <div class="feedback-list">
+                {% for feedback in feedbacks %}
+                    <div class="feedback-item">
+                        <strong>{{ feedback.name }}</strong>
+                        <span>⭐ Rating: {{ feedback.rating }}/5</span>
+                        <p>{{ feedback.comments }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">No feedback submitted.</p>
+        {% endif %}
+    </section>
+{% endif %}
+{% endblock %}

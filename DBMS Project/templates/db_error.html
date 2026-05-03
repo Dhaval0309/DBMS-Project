@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-panel">
+    <h2>Database Connection Error</h2>
+    <p>{{ message }}</p>
+
+    <div class="setup-steps">
+        <h3>Fix from terminal</h3>
+        <ol>
+            <li>Open your Supabase project and copy the Postgres connection string.</li>
+            <li>Set <code>SUPABASE_DB_URL</code> or <code>DATABASE_URL</code> in your environment or <code>.env</code> file.</li>
+            <li>For local Windows development, prefer the Supabase session pooler connection string.</li>
+            <li>Run <code>python setup_database.py</code>.</li>
+            <li>Run <code>python app.py</code>.</li>
+        </ol>
+    </div>
+</section>
+{% endblock %}

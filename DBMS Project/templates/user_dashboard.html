@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Participant workspace</p>
+        <h2>User Dashboard</h2>
+        <p class="muted">View events, register yourself, and submit feedback.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <h3>Available Events</h3>
+    {% if events %}
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="eventSearch" placeholder="Search events by name, date, or location..." oninput="filterCards()">
+        </div>
+        <div class="grid" id="eventGrid">
+            {% for event in events %}
+                <article class="card event-card">
+                    <span class="card-kicker">Open registration</span>
+                    <h3>{{ event.event_name }}</h3>
+                    <div class="meta-list">
+                        <span>📅 {{ event.event_date }}</span>
+                        <span>📍 {{ event.location }}</span>
+                    </div>
+                    <p>{{ event.description }}</p>
+                    <a class="button secondary" href="{{ url_for('event_detail', event_id=event.event_id) }}">View Details</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No events available.</p>
+    {% endif %}
+</section>
+
+<section class="content-section">
+    <h3>My Registrations</h3>
+    {% if my_registrations %}
+        <table>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Attendance</th>
+                <th>Feedback</th>
+            </tr>
+            {% for item in my_registrations %}
+                <tr>
+                    <td>{{ item.event_name }}</td>
+                    <td>{{ item.event_date }}</td>
+                    <td>{{ item.location }}</td>
+                    <td>
+                        <span class="status {{ item.attendance_status|lower }}">
+                            {{ item.attendance_status }}
+                        </span>
+                    </td>
+                    <td><a href="{{ url_for('feedback', event_id=item.event_id) }}">Submit</a></td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="muted">You have not registered for any event yet.</p>
+    {% endif %}
+</section>
+
+<script>
+function filterCards() {
+    const query = document.getElementById('eventSearch').value.toLowerCase();
+    const cards = document.querySelectorAll('.event-card');
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

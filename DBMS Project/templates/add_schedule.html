@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-panel">
+    <h2>Add Schedule for {{ event.event_name }}</h2>
+    <form method="POST">
+        <label>Activity Name</label>
+        <input type="text" name="activity_name" required>
+
+        <label>Activity Time</label>
+        <input type="time" name="activity_time" required>
+
+        <button type="submit">Add Activity</button>
+    </form>
+</section>
+{% endblock %}

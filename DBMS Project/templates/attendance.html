@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <h2>Attendance - {{ event.event_name }}</h2>
+</section>
+
+{% if registrations %}
+    <form method="POST" class="content-section">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+            {% for registration in registrations %}
+                <tr>
+                    <td>{{ registration.name }}</td>
+                    <td>{{ registration.email }}</td>
+                    <td>
+                        <input
+                            type="radio"
+                            name="attendance_{{ registration.registration_id }}"
+                            value="Present"
+                            {% if registration.attendance_status == 'Present' %}checked{% endif %}
+                        >
+                    </td>
+                    <td>
+                        <input
+                            type="radio"
+                            name="attendance_{{ registration.registration_id }}"
+                            value="Absent"
+                            {% if registration.attendance_status == 'Absent' %}checked{% endif %}
+                        >
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+        <button type="submit">Save Attendance</button>
+    </form>
+{% else %}
+    <div class="empty-state">
+        <p>No participants available for attendance.</p>
+    </div>
+{% endif %}
+{% endblock %}
